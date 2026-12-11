@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$#" -ne 2 ]; then
-  echo "Usage: $0 <app> <tenant|'*'>" >&2
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+  echo "Usage: $0 <app> [tenant|'*']" >&2
   exit 1
 fi
 
@@ -19,4 +19,4 @@ cf env "$1" | node -e '
   fs.chmodSync("default-env.json", 0o600);
 '
 
-NODE_ENV=production npx -p @sap/cds-mtxs@3.9.9 cds-mtx-migrate "$2" --dry --cleanup
+NODE_ENV=production npx -p @sap/cds-mtxs@3.9.9 cds-mtx-migrate "${2:-*}" --dry --cleanup
