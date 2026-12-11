@@ -18,7 +18,8 @@
   "cds": {
     "requires": {
       "multitenancy": true,
-      "extensibility": true
+      "extensibility": true,
+      "db": "hana"
     }
   }
 }

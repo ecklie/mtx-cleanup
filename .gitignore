@@ -5,6 +5,8 @@ gen/
 .cds/
 .vscode/
 
+.mtxcache.json
+
 .cdsrc-private.json
 default-*.json
 *.sqlite
